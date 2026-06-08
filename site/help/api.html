@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fob API</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header simple">
+      <a class="brand" href="/">Fob</a>
+      <nav class="nav-links">
+        <a href="/help/">Help</a>
+        <a href="/help/install.html">Install</a>
+        <a href="/help/mcp.html">MCP</a>
+        <a href="/help/workflows.html">Workflows</a>
+        <a href="/help/tailscale.html">Tailscale</a>
+      </nav>
+    </header>
+    <main class="doc-page">
+      <section class="doc-hero">
+        <p class="eyebrow">Headless API</p>
+        <h1>Use Fob as local context infrastructure.</h1>
+        <p class="lede dark">The daemon gives scripts, dashboards, and future MCP tools a local-only API for project memory, decisions, conflicts, handovers, and route jobs.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Start the daemon</h2>
+        <pre><code>fob daemon --port 8787
+# Dashboard: http://127.0.0.1:8787
+# API docs:  http://127.0.0.1:8787/api/docs</code></pre>
+        <p>The daemon binds to <code>127.0.0.1</code>. It is local-only unless you intentionally expose it through something like Tailscale.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>CLI context commands</h2>
+        <pre><code>fob pull "what should the next fix be?"
+fob push --decision "Ship live map mode as an explicit mode, not the default."
+fob push --pin --label map "Imported BRYKK map review."
+fob log
+fob conflicts</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>Core endpoints</h2>
+        <ul>
+          <li><code>GET /api/status</code> checks tool availability, context pressure, git state, and stale scan state.</li>
+          <li><code>GET /api/dashboard</code> returns the combined dashboard payload.</li>
+          <li><code>GET /api/memory</code> returns raw local memory files.</li>
+          <li><code>GET /api/context?q=&lt;question&gt;</code> selects relevant saved context without calling a model.</li>
+          <li><code>GET /api/search?q=&lt;query&gt;</code> searches memory, decisions, conflicts, pins, current state, and timeline.</li>
+          <li><code>GET /api/events</code> streams live dashboard status updates when project files change.</li>
+          <li><code>GET /api/approvals</code> lists file-edit approval requests.</li>
+          <li><code>GET /api/git/diff</code> returns status, diff stats, staged diff, and working-tree diff.</li>
+          <li><code>POST /api/save</code> saves memory, preferences, decisions, conflict resolutions, or pins.</li>
+          <li><code>POST /api/approvals</code> creates a file-edit approval request.</li>
+          <li><code>POST /api/approvals/status</code> approves, rejects, or reopens a request.</li>
+          <li><code>POST /api/approvals/patch</code> attaches a proposed unified diff for review.</li>
+          <li><code>POST /api/approvals/apply</code> applies an approved patch after typed confirmation.</li>
+          <li><code>POST /api/git/commit</code> stages non-Fob memory files and commits after typed confirmation.</li>
+          <li><code>POST /api/git/push</code> pushes clean local commits after typed confirmation.</li>
+          <li><code>POST /api/action</code> runs local actions: handover, compact, timeline, or rescan.</li>
+          <li><code>POST /api/import</code> imports a prior AI response as reusable context.</li>
+          <li><code>POST /api/route/start</code> starts an async route job for Claude, Codex, both, debate, or resolve.</li>
+          <li><code>GET /api/route/status?id=&lt;job-id&gt;</code> polls route job progress.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>Example</h2>
+        <pre><code>curl "http://127.0.0.1:8787/api/context?q=map%20live%20mode"</code></pre>
+        <pre><code>curl -X POST "http://127.0.0.1:8787/api/save" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"decision","text":"Treat live map as an explicit mode."}'</code></pre>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Install Fob</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header simple">
+      <a class="brand" href="/">Fob</a>
+      <nav class="nav-links">
+        <a href="/help/">Help</a>
+        <a href="/help/api.html">API</a>
+        <a href="/help/mcp.html">MCP</a>
+        <a href="/help/tailscale.html">Tailscale</a>
+        <a href="/help/workflows.html">Workflows</a>
+      </nav>
+    </header>
+    <main class="doc-page">
+      <section class="doc-hero">
+        <p class="eyebrow">Install</p>
+        <h1>Start local. Keep memory local.</h1>
+        <p class="lede dark">Fob runs on your machine and calls local AI CLIs only when you ask it to.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Prerequisites</h2>
+        <ul>
+          <li>macOS or Linux. Windows support needs validation; WSL2 is the safest path for now.</li>
+          <li>Node.js 18 or newer.</li>
+          <li>Claude Code installed and authenticated for <code>@claude</code>.</li>
+          <li>Codex CLI installed and authenticated for <code>@codex</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>Install and run</h2>
+        <pre><code>./install.sh
+cd /path/to/your-project
+fob scan
+fob start</code></pre>
+        <p>No license or key needed — Fob is free and open source. The scan creates local Fob memory inside the project you are working on.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Open the local website</h2>
+        <pre><code>fob serve
+# open http://127.0.0.1:8787</code></pre>
+        <p>The website is local-only by default. It does not expose your project to the public internet.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Run headless</h2>
+        <pre><code>fob daemon
+# API docs: http://127.0.0.1:8787/api/docs</code></pre>
+        <p>Use the daemon when another local tool needs Fob memory, context selection, route jobs, or saved decisions without opening the terminal room.</p>
+      </section>
+    </main>
+  </body>
+</html>

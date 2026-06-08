@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tailscale Remote Access | Fob</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header simple">
+      <a class="brand" href="/">Fob</a>
+      <nav class="nav-links">
+        <a href="/help/">Help</a>
+        <a href="/help/install.html">Install</a>
+        <a href="/help/api.html">API</a>
+        <a href="/help/mcp.html">MCP</a>
+        <a href="/help/workflows.html">Workflows</a>
+      </nav>
+    </header>
+    <main class="doc-page">
+      <section class="doc-hero">
+        <p class="eyebrow">Private remote access</p>
+        <h1>Use your local room from your own devices.</h1>
+        <p class="lede dark">Tailscale can make a local Fob dashboard reachable from your private tailnet without opening it to the whole internet.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Recommended model</h2>
+        <p>Run Fob on your Mac. Access it from your phone, iPad, or another computer through Tailscale. Keep it private to your tailnet.</p>
+        <div class="callout">Do not expose an AI control panel publicly until authentication, audit logs, and permission boundaries are designed.</div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Install Tailscale</h2>
+        <p>Install Tailscale on your Mac and the device you want to use remotely. Sign into the same tailnet on both devices.</p>
+        <p>Official docs: <a href="https://tailscale.com/download/mac">Tailscale for macOS</a>.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Start Fob locally</h2>
+        <pre><code>fob serve --port 8787</code></pre>
+        <p>You can also run the same local service as <code>fob daemon --port 8787</code>.</p>
+        <p>By default, Fob binds the website to <code>127.0.0.1</code> for local-only access.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Use Tailscale Serve</h2>
+        <p>Tailscale Serve is the private path. It lets devices in your tailnet reach a local service through a Tailscale URL.</p>
+        <pre><code>tailscale serve --bg 8787</code></pre>
+        <p>Then open the Tailscale-provided URL from another device in your tailnet.</p>
+        <p>Official docs: <a href="https://tailscale.com/kb/1312/serve">Tailscale Serve</a>.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Public access is different</h2>
+        <p>Tailscale Funnel can expose a local service to the public internet. That is not the default recommendation for Fob.</p>
+        <p>Only use Funnel after you understand the security tradeoff and have a reason to make the dashboard public.</p>
+        <p>Official docs: <a href="https://tailscale.com/kb/1223/funnel">Tailscale Funnel</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>

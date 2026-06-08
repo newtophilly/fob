@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fob Workflows</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header simple">
+      <a class="brand" href="/">Fob</a>
+      <nav class="nav-links">
+        <a href="/help/">Help</a>
+        <a href="/help/install.html">Install</a>
+        <a href="/help/api.html">API</a>
+        <a href="/help/mcp.html">MCP</a>
+        <a href="/help/tailscale.html">Tailscale</a>
+      </nav>
+    </header>
+    <main class="doc-page">
+      <section class="doc-hero">
+        <p class="eyebrow">Workflows</p>
+        <h1>The room remembers why.</h1>
+        <p class="lede dark">Use Fob to preserve project intent, decisions, and handovers between AI sessions.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Decision journal</h2>
+        <pre><code>@both should onboarding start with a repo scan or a question?
+/decide Onboarding starts with "What are we working on today?" because the product is a continuity room, not a repo scanner.</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>Context health</h2>
+        <pre><code>/limits
+/context onboarding question
+/compact Current focus is onboarding, continuity, and handover clarity.</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>Handover for future-you</h2>
+        <pre><code>/handover Onboarding direction locked. Next step is site copy and install guide.</code></pre>
+        <p>This writes the current focus, relevant reasoning, preserved decisions, open questions, and next step into local Fob memory.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Reasoning trail</h2>
+        <pre><code>/why onboarding tagline</code></pre>
+        <p>This searches saved memory and decisions so you can recover why a call was made.</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fob MCP Setup</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header simple">
+      <a class="brand" href="/">Fob</a>
+      <nav class="nav-links">
+        <a href="/help/">Help</a>
+        <a href="/help/api.html">API</a>
+        <a href="/help/install.html">Install</a>
+        <a href="/help/tailscale.html">Tailscale</a>
+      </nav>
+    </header>
+    <main class="doc-page">
+      <section class="doc-hero">
+        <p class="eyebrow">MCP</p>
+        <h1>Give other AI tools your saved project context.</h1>
+        <p class="lede dark">Fob runs a local stdio MCP server with safe memory and context tools. It can propose approval records, but it does not apply patches, push git, or run shell commands.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Run the server</h2>
+        <pre><code>fob mcp --project /path/to/your-project</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>Self-test</h2>
+        <pre><code>fob mcp-test "what should another AI know?"</code></pre>
+        <p>Run this before wiring a client. It verifies the MCP handler and safe tools without editing files or calling Claude/Codex.</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Claude Code</h2>
+        <pre><code>claude mcp add fob --scope local -- fob mcp --project /path/to/your-project</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>JSON clients</h2>
+        <pre><code>{
+  "mcpServers": {
+    "fob": {
+      "command": "node",
+      "args": [
+        "/path/to/fob/bin/fob.js",
+        "mcp",
+        "--project",
+        "/path/to/your-project"
+      ]
+    }
+  }
+}</code></pre>
+      </section>
+
+      <section class="doc-section">
+        <h2>Tools</h2>
+        <ul>
+          <li><code>agent_bridge_status</code></li>
+          <li><code>agent_bridge_pull_context</code></li>
+          <li><code>agent_bridge_read_memory</code></li>
+          <li><code>agent_bridge_save_note</code></li>
+          <li><code>agent_bridge_current_state</code></li>
+          <li><code>agent_bridge_rescan</code></li>
+          <li><code>agent_bridge_list_approvals</code></li>
+          <li><code>agent_bridge_create_approval</code></li>
+          <li><code>agent_bridge_update_approval</code></li>
+          <li><code>agent_bridge_attach_patch</code></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

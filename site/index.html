@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fob is your local base for AI-assisted work: project context, decisions, handoffs, and AI conversations on your machine.">
+    <title>Fob</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="local-app">
+    <header class="app-topbar" aria-label="Fob workspace">
+      <a class="brand" href="/">Fob</a>
+      <div class="topbar-project">
+        <span id="dash-project">Loading project</span>
+        <small id="dash-mode">mixed</small>
+      </div>
+      <div class="topbar-status" aria-label="Workspace status">
+        <span id="dash-claude">Claude</span>
+        <span id="dash-codex">Codex</span>
+        <span id="dash-other-ai">Other AI</span>
+        <span id="dash-context">Context</span>
+        <span id="dash-git">Git</span>
+      </div>
+      <a class="topbar-help" href="/help/">Help</a>
+    </header>
+
+    <main class="app-shell">
+      <aside class="app-rail" aria-label="Project memory">
+        <section class="rail-focus">
+          <span>Where you left off</span>
+          <strong id="dash-current-focus">Loading current focus.</strong>
+        </section>
+
+        <section class="rail-section">
+          <span class="rail-label">Next step</span>
+          <p id="dash-next-step">Loading next step.</p>
+        </section>
+
+        <section class="rail-section rail-alerts">
+          <span class="rail-label">Status</span>
+          <p id="dash-warning">Checking saved context.</p>
+          <p id="dash-git-nudge">Checking git state.</p>
+          <button id="rescan-button" class="action-button subtle" type="button">Rescan project</button>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <span class="rail-label">Sessions</span>
+          </div>
+          <ul id="dash-sessions-list" class="compact-list">
+            <li>Loading sessions.</li>
+          </ul>
+        </section>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <span class="rail-label">Approvals</span>
+          </div>
+          <ul id="dash-approvals-list" class="compact-list">
+            <li>Loading approval requests.</li>
+          </ul>
+        </section>
+
+        <section class="rail-section">
+          <span class="rail-label">Pins</span>
+          <ul id="dash-pins-list" class="compact-list">
+            <li>No pinned notes yet.</li>
+          </ul>
+        </section>
+
+        <section class="rail-section">
+          <span class="rail-label">Search</span>
+          <form id="search-form" class="inline-form">
+            <input id="search-query" type="search" placeholder="Search Fob memory">
+            <button class="action-button" type="submit">Search</button>
+          </form>
+          <ul id="search-results" class="compact-list">
+            <li>Search results appear here.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="app-main" aria-label="Main workspace">
+        <article class="ask-panel">
+          <div class="panel-title-row">
+            <div>
+              <span class="panel-label">Ask</span>
+              <h1>Ask Fob</h1>
+            </div>
+            <button id="starter-prompt" class="action-button subtle" type="button">Fill starter prompt</button>
+          </div>
+          <form id="route-form" class="route-form">
+            <div class="segmented" aria-label="Choose an AI worker">
+              <label><input type="radio" name="target" value="claude" checked><span>Claude</span></label>
+              <label><input type="radio" name="target" value="codex"><span>Codex</span></label>
+              <label><input type="radio" name="target" value="both"><span>Both</span></label>
+              <label><input type="radio" name="target" value="debate"><span>Debate</span></label>
+              <label><input type="radio" name="target" value="resolve"><span>Resolve</span></label>
+              <label><input type="radio" name="target" value="packet"><span>Other AI</span></label>
+            </div>
+            <textarea id="route-message" rows="5" placeholder="Ask the next question, paste context, or continue from the current decision."></textarea>
+            <button class="button primary dark" type="submit">Ask and keep context</button>
+          </form>
+        </article>
+
+        <section id="route-output" class="agent-output" aria-live="polite">
+          <p>Ask a question or continue from a saved session. Fob will keep the synthesis, next actions, and reusable context together.</p>
+        </section>
+
+        <section class="workspace-tools" aria-label="Workspace tools">
+          <details class="tool-drawer">
+            <summary>Import answer</summary>
+            <form id="import-form" class="stack-form">
+              <input id="import-title" type="text" placeholder="Title, for example map review">
+              <input id="import-tags" type="text" placeholder="Tags, comma separated">
+              <textarea id="import-text" rows="7" placeholder="Paste a response you already received elsewhere."></textarea>
+              <button class="button primary dark" type="submit">Import and pin</button>
+            </form>
+            <p id="import-status" class="status-note">Continue from a response you already received elsewhere.</p>
+          </details>
+
+          <details id="file-context-card" class="tool-drawer">
+            <summary>Approved file context</summary>
+            <p class="tool-copy">Add the exact files an AI should see on the next ask. Screenshots save as references.</p>
+            <form id="file-context-form" class="stack-form">
+              <textarea id="file-context-paths" rows="4" placeholder="Project-relative files, one per line"></textarea>
+              <button class="button primary dark" type="submit">Add listed project files</button>
+            </form>
+            <form id="attachment-form" class="stack-form attachment-form">
+              <textarea id="attachment-note" rows="3" placeholder="Optional note about selected files or screenshots."></textarea>
+              <input id="attachment-files" type="file" multiple>
+              <button class="button primary dark" type="submit">Attach selected files</button>
+            </form>
+            <p id="file-context-status" class="status-note">Fob asks first. Nothing outside the project is read unless you choose a local file in the browser.</p>
+          </details>
+
+          <details class="tool-drawer">
+            <summary>Save memory</summary>
+            <form id="save-form" class="stack-form">
+              <select id="save-kind" aria-label="Note type">
+                <option value="memory">Remember this</option>
+                <option value="decision">Decision</option>
+                <option value="preference">Preference</option>
+                <option value="conflict">Conflict resolution</option>
+                <option value="pin">Pinned note</option>
+              </select>
+              <input id="save-label" type="text" placeholder="Optional label">
+              <textarea id="save-text" rows="4" placeholder="What should Fob keep for this project?"></textarea>
+              <button class="button primary dark" type="submit">Save locally</button>
+            </form>
+            <p id="save-status" class="status-note">Saved notes stay in this project’s local Fob memory.</p>
+          </details>
+
+          <details class="tool-drawer">
+            <summary>Context packet</summary>
+            <form id="packet-form" class="stack-form">
+              <textarea id="packet-question" rows="4" placeholder="What do you want another AI to answer using this project context?"></textarea>
+              <button class="button primary dark" type="submit">Build context packet</button>
+            </form>
+            <textarea id="packet-output" class="context-packet" rows="8" readonly placeholder="The copy-ready packet will appear here."></textarea>
+            <button id="packet-copy" class="action-button" type="button">Copy packet</button>
+            <p id="packet-status" class="status-note">This does not call a model.</p>
+          </details>
+
+          <details class="tool-drawer">
+            <summary>File edit approval</summary>
+            <p class="tool-copy">Fob never edits files until you approve here.</p>
+            <form id="approval-form" class="stack-form">
+              <input id="approval-intent" type="text" placeholder="Intent, for example simplify live map mode">
+              <textarea id="approval-files" rows="3" placeholder="Files likely touched, one per line"></textarea>
+              <select id="approval-risk" aria-label="Risk">
+                <option value="low">Low risk</option>
+                <option value="medium" selected>Medium risk</option>
+                <option value="high">High risk</option>
+              </select>
+              <textarea id="approval-note" rows="3" placeholder="Optional guardrails or what not to change"></textarea>
+              <button class="button primary dark" type="submit">Create approval request</button>
+            </form>
+            <form id="patch-form" class="stack-form patch-form">
+              <input id="patch-approval-id" type="text" placeholder="Approval id for proposed patch">
+              <textarea id="patch-text" rows="7" placeholder="Paste a unified diff here. The patch is stored for review, not applied yet."></textarea>
+              <button class="button primary dark" type="submit">Attach proposed patch</button>
+            </form>
+            <p id="approval-status" class="status-note">No file edits happen without approval.</p>
+          </details>
+        </section>
+
+        <section class="memory-workspace" id="memory">
+          <div class="panel-title-row">
+            <div>
+              <span class="panel-label">Memory</span>
+              <h2>Project continuity</h2>
+            </div>
+          </div>
+
+          <details class="memory-drawer" open>
+            <summary>Current state</summary>
+            <div class="state-cards">
+              <div class="state-card focus">
+                <span>Focus</span>
+                <strong id="dash-state-focus">Loading current focus.</strong>
+              </div>
+              <div class="state-card">
+                <span>What changed</span>
+                <ul id="dash-state-changed"><li>Loading changes.</li></ul>
+              </div>
+              <div class="state-card">
+                <span>Why it matters</span>
+                <ul id="dash-state-why"><li>Loading reasoning.</li></ul>
+              </div>
+              <div class="state-card">
+                <span>Next step</span>
+                <ul id="dash-state-next"><li>Loading next step.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="memory-drawer">
+            <summary>Decisions and conflicts</summary>
+            <div class="memory-columns">
+              <div>
+                <span class="panel-label">Decisions</span>
+                <ul id="dash-decisions-list" class="memory-list"><li>Loading decisions.</li></ul>
+              </div>
+              <div>
+                <span class="panel-label">Conflict resolutions</span>
+                <ul id="dash-conflicts-list" class="memory-list"><li>Loading conflict resolutions.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="memory-drawer">
+            <summary>Memory, preferences, and trail</summary>
+            <div class="memory-columns">
+              <div>
+                <span class="panel-label">Project memory</span>
+                <ul id="dash-memory-list" class="memory-list"><li>Loading memory.</li></ul>
+              </div>
+              <div>
+                <span class="panel-label">Preferences</span>
+                <ul id="dash-preferences-list" class="memory-list"><li>Loading preferences.</li></ul>
+              </div>
+              <div>
+                <span class="panel-label">Recent trail</span>
+                <ul id="dash-timeline-list" class="memory-list"><li>Loading timeline.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="memory-drawer">
+            <summary>Handoff and compact summary</summary>
+            <form id="action-form" class="stack-form">
+              <select id="action-kind" aria-label="Action">
+                <option value="handover">Write where I left off</option>
+                <option value="compact">Make a short summary</option>
+                <option value="timeline">Refresh the trail</option>
+              </select>
+              <textarea id="action-note" rows="4" placeholder="Optional note for the handoff or summary."></textarea>
+              <button class="button primary dark" type="submit">Run locally</button>
+            </form>
+            <p id="action-status" class="status-note">Use this after a meaningful session so future-you can resume quickly.</p>
+            <pre id="dash-context-summary">Loading compact summary.</pre>
+          </details>
+        </section>
+      </section>
+
+      <aside class="ship-rail" aria-label="Git and ship controls">
+        <section class="ship-card">
+          <span class="rail-label">Git</span>
+          <strong id="git-card-summary">Loading git state.</strong>
+          <ul id="git-files-list" class="mini-list"><li>Checking changed files.</li></ul>
+          <input id="git-commit-message" class="compact-input" type="text" placeholder="Commit message">
+          <div class="rail-actions">
+            <button id="git-review-prompt" class="action-button" type="button">Commit review</button>
+            <button id="git-diff-review" class="action-button" type="button">Review diff</button>
+            <button id="git-commit-button" class="action-button" type="button">Commit</button>
+            <button id="git-push-button" class="action-button" type="button">Push</button>
+            <button id="git-summary-copy" class="action-button subtle" type="button">Copy summary</button>
+          </div>
+          <p id="git-action-status" class="status-note">Commit and push require typed approval.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

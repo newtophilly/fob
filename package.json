@@ -1,0 +1,39 @@
+{
+  "name": "fob",
+  "version": "0.1.0",
+  "description": "Local-first workspace that bridges your project files and your AI agents — a continuity layer for multi-model debates, saved decisions, and clean context packets.",
+  "license": "Apache-2.0",
+  "author": "Nathan Haring (https://nathanharing.com)",
+  "homepage": "https://fob.sh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/newtophilly/fob"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "claude",
+    "codex",
+    "cli",
+    "developer-tools",
+    "local-first",
+    "context"
+  ],
+  "bin": {
+    "fob": "./bin/fob.js"
+  },
+  "scripts": {
+    "start": "node bin/fob.js start",
+    "init": "node bin/fob.js init",
+    "scan": "node bin/fob.js scan",
+    "serve": "node bin/fob.js serve",
+    "daemon": "node bin/fob.js daemon",
+    "mcp": "node bin/fob.js mcp",
+    "package": "node scripts/package.js",
+    "test": "node scripts/smoke-test.js",
+    "check": "node --check src/cli.js && node --check src/room.js && node --check src/memory.js && node --check src/agents.js && node --check src/approvals.js && node --check src/git-actions.js && node --check src/scanner.js && node --check src/diagnostics.js && node --check src/freshness.js && node --check src/watcher.js && node --check src/mcp-server.js && node --check site/app.js && node --check scripts/smoke-test.js && node --check scripts/package.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
