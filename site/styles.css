@@ -92,7 +92,7 @@ pre {
   inset: 0;
   background:
     linear-gradient(90deg, rgba(17, 25, 26, 0.82) 0%, rgba(17, 25, 26, 0.58) 38%, rgba(17, 25, 26, 0.18) 70%),
-    url("/assets/hero-continuity-room.png") center right / cover no-repeat;
+    url("/assets/hero-continuity-room.jpg") center right / cover no-repeat;
   transform: scale(1.01);
 }
 
@@ -1529,7 +1529,7 @@ input[type="file"] {
   .hero-backdrop {
     background:
       linear-gradient(0deg, rgba(17, 25, 26, 0.86) 0%, rgba(17, 25, 26, 0.62) 50%, rgba(17, 25, 26, 0.22) 100%),
-      url("/assets/hero-continuity-room.png") center / cover no-repeat;
+      url("/assets/hero-continuity-room.jpg") center / cover no-repeat;
   }
 
   .two-column,
