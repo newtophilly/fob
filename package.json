@@ -1,13 +1,13 @@
 {
   "name": "@nharing/fob",
   "version": "0.1.0",
-  "description": "Local-first workspace that bridges your project files and your AI agents \u2014 a continuity layer for multi-model debates, saved decisions, and clean context packets.",
+  "description": "Local-first workspace that bridges your project files and your AI agents — a continuity layer for multi-model debates, saved decisions, and clean context packets.",
   "license": "Apache-2.0",
   "author": "Nathan Haring (https://nathanharing.com)",
   "homepage": "https://fob.sh",
   "repository": {
     "type": "git",
-    "url": "https://github.com/newtophilly/fob"
+    "url": "git+https://github.com/newtophilly/fob.git"
   },
   "keywords": [
     "ai",
@@ -20,7 +20,7 @@
     "context"
   ],
   "bin": {
-    "fob": "./bin/fob.js"
+    "fob": "bin/fob.js"
   },
   "files": [
     "bin/",
