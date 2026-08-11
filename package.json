@@ -1,6 +1,6 @@
 {
   "name": "@nharing/fob",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-first workspace that bridges your project files and your AI agents — a continuity layer for multi-model debates, saved decisions, and clean context packets.",
   "license": "Apache-2.0",
   "author": "Nathan Haring (https://nathanharing.com)",

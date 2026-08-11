@@ -10,21 +10,28 @@ Free and open source. Built by [Nathan Haring](https://nathanharing.com).
 
 ## Install
 
-Requires **Node.js 18+**. macOS, Windows, and Linux.
+Requires **Node.js 18+**. macOS, Windows, and Linux — same command everywhere.
 
-**macOS / Linux**
 ```sh
-unzip fob-0.1.0-mac-arm64.zip   # or -linux.zip
-cd fob-0.1.0-mac-arm64
-./install.sh
+# try it in a project without installing anything
+npx @nharing/fob try
+
+# or install the command permanently
+npm install -g @nharing/fob
+fob try
 ```
 
-**Windows (PowerShell)**
-```powershell
-Expand-Archive fob-0.1.0-windows.zip
-cd fob-0.1.0-windows
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
+`fob try` reads the project you are standing in and opens a local control panel at
+`http://127.0.0.1:8787`. No account, no key, nothing uploaded.
+
+<details>
+<summary>No Node? Standalone builds</summary>
+
+Download a build from [Releases](https://github.com/newtophilly/fob/releases), unzip it and run
+`./install.sh` (`install.ps1` on Windows). Note that it installs to `~/.local/bin`, which is not on
+`PATH` by default on macOS — the npm route above avoids that entirely.
+
+</details>
 
 Or run from source:
 ```sh
@@ -32,8 +39,6 @@ git clone https://github.com/newtophilly/fob
 cd fob
 node bin/fob.js help
 ```
-
-No license, no key, no account — just run it.
 
 ## Quick start
 

@@ -3,11 +3,11 @@
 ## Install
 
 ```sh
-unzip fob-0.1.0-mac-arm64.zip
-cd fob-0.1.0-mac-arm64
-./install.sh
-fob login FOB_your_license_key
+npx @nharing/fob try          # no install
+npm install -g @nharing/fob   # or install the command
 ```
+
+Fob is free and open source. There is no licence key and no account.
 
 ## First Run
 
