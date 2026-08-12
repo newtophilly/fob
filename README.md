@@ -2,7 +2,7 @@
 
 **A local-first workspace that bridges the gap between your project files and your AI agents.**
 
-Fob isn't an IDE or another model wrapper — it's a *continuity layer*. It lets you run multi-model debates, pin key technical decisions, and build clean context packets right on your machine. Keep your token costs down and prevent context drift across tools like Claude, Codex, and ChatGPT. It also includes **CLOAK**: a free, open-source tool to redact proprietary code before it leaves your laptop.
+Fob isn't an IDE or another model wrapper — it's a *continuity layer*. It lets you run multi-model debates, pin key technical decisions, and build clean context packets right on your machine. Keep your token costs down and prevent context drift across tools like Claude, Codex, and ChatGPT. Pairs with **CLOAK**, a separate tool that redacts proprietary code before it leaves your laptop.
 
 Free and open source. Built by [Nathan Haring](https://nathanharing.com).
 
@@ -70,6 +70,22 @@ fob pull "billing database"   # prints a context packet for any AI
 | `fob mcp` | MCP stdio server for Claude Code and compatible clients |
 
 See [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md), [`docs/MCP_SETUP.md`](docs/MCP_SETUP.md), and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## CLOAK — redact before you paste
+
+CLOAK is a **separate** tool, not bundled here. It rewrites source so you can share it with a model
+without shipping the parts you care about: secrets, internal endpoints, and function bodies you would
+rather keep, governed by a `.cloakpolicy` checked into your repo.
+
+It is a Python package, so it installs from PyPI rather than npm:
+
+```sh
+pipx install cloak-cli     # or: pip install cloak-cli
+cloak policy init          # scaffold a policy for this repo
+```
+
+Source: [github.com/newtophilly/cloak](https://github.com/newtophilly/cloak) · Apache-2.0 ·
+requires Python 3.11+.
 
 ## Privacy
 
